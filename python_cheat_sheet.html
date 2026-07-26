@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Keyword Cheat Sheet</title>
+    <style>
+        :root {
+            --bg-color: #f7f9fc;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-muted: #666666;
+            --border-radius: 12px;
+            --logic-color: #4a90e2;
+            --flow-color: #f5a623;
+            --func-color: #e91e63;
+            --scope-color: #00bcd4;
+            --error-color: #f44336;
+            --adv-color: #9c27b0;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            color: #2c3e50;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #ccc;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .keyword {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .definition {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .canva-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+            background: #f0f0f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Category Accents */
+        .cat-logic { border-left-color: var(--logic-color); }
+        .cat-logic .keyword { color: var(--logic-color); }
+        
+        .cat-flow { border-left-color: var(--flow-color); }
+        .cat-flow .keyword { color: var(--flow-color); }
+        
+        .cat-func { border-left-color: var(--func-color); }
+        .cat-func .keyword { color: var(--func-color); }
+        
+        .cat-scope { border-left-color: var(--scope-color); }
+        .cat-scope .keyword { color: var(--scope-color); }
+        
+        .cat-error { border-left-color: var(--error-color); }
+        .cat-error .keyword { color: var(--error-color); }
+        
+        .cat-adv { border-left-color: var(--adv-color); }
+        .cat-adv .keyword { color: var(--adv-color); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Python Command Cheat Sheet</h1>
+            <p>Every standard keyword explained simply with Canva layout recommendations.</p>
+        </header>
+
+        <!-- Values and Logic -->
+        <section class="category-section">
+            <h2 class="category-title">Values & Logic</h2>
+            <div class="grid">
+                <div class="card cat-logic">
+                    <div class="keyword">False</div>
+                    <div class="definition">Represents a false or "no" condition.</div>
+                    <div class="canva-note">Soft red accent, code font</div>
+                </div>
+                <div class="card cat-logic">
+                    <div class="keyword">True</div>
+                    <div class="definition">Represents a true or "yes" condition.</div>
+                    <div class="canva-note">Soft green accent, code font</div>
+                </div>
+                <div class="card cat-logic">
+                    <div class="keyword">None</div>
+                    <div class="definition">Represents the total absence of a value or "nothing".</div>
+                    <div class="canva-note">Light gray accent, code font</div>
+                </div>
+                <div class="card cat-logic">
+                    <div class="keyword">and</div>
+                    <div class="definition">Requires both conditions to be true.</div>
+                    <div class="canva-note">Blue accent, text "Both must match"</div>
+                </div>
+                <div class="card cat-logic">
+                    <div class="keyword">or</div>
+                    <div class="definition">Requires at least one condition to be true.</div>
+                    <div class="canva-note">Blue accent, text "At least one matches"</div>
+                </div>
+                <div class="card cat-logic">
+                    <div class="keyword">not</div>
+                    <div class="definition">Reverses a true/false value.</div>
+                    <div class="canva-note">Orange accent, text "Flips the logic"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Flow -->
+        <section class="category-section">
+            <h2 class="category-title">Control Flow (Decisions & Loops)</h2>
+            <div class="grid">
+                <div class="card cat-flow">
+                    <div class="keyword">if</div>
+                    <div class="definition">Runs code only if a condition is met.</div>
+                    <div class="canva-note">Yellow accent, text "The starting check"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">elif</div>
+                    <div class="definition">Checks another condition if the first if fails.</div>
+                    <div class="canva-note">Yellow accent, text "The backup check"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">else</div>
+                    <div class="definition">Runs code if all previous checks fail.</div>
+                    <div class="canva-note">Yellow accent, text "The fallback option"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">for</div>
+                    <div class="definition">Repeats a task a specific number of times over a list.</div>
+                    <div class="canva-note">Purple accent, text "Loop through items"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">while</div>
+                    <div class="definition">Repeats a task as long as a rule stays true.</div>
+                    <div class="canva-note">Purple accent, text "Loop while true"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">break</div>
+                    <div class="definition">Instantly exits a loop.</div>
+                    <div class="canva-note">Red accent, text "Stop the loop now"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">continue</div>
+                    <div class="definition">Skips to the next step of a loop.</div>
+                    <div class="canva-note">Teal accent, text "Skip this round"</div>
+                </div>
+                <div class="card cat-flow">
+                    <div class="keyword">pass</div>
+                    <div class="definition">A placeholder that does nothing.</div>
+                    <div class="canva-note">Gray accent, text "Empty placeholder"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functions and Structure -->
+        <section class="category-section">
+            <h2 class="category-title">Functions & Structure</h2>
+            <div class="grid">
+                <div class="card cat-func">
+                    <div class="keyword">def</div>
+                    <div class="definition">Creates a new custom function or tool.</div>
+                    <div class="canva-note">Pink accent, text "Define a function"</div>
+                </div>
+                <div class="card cat-func">
+                    <div class="keyword">return</div>
+                    <div class="definition">Sends a final answer back from a function.</div>
+                    <div class="canva-note">Pink accent, text "Output the result"</div>
+                </div>
+                <div class="card cat-func">
+                    <div class="keyword">lambda</div>
+                    <div class="definition">Makes a tiny, one-line function.</div>
+                    <div class="canva-note">Pink accent, text "Quick inline function"</div>
+                </div>
+                <div class="card cat-func">
+                    <div class="keyword">class</div>
+                    <div class="definition">Creates a blueprint for an object.</div>
+                    <div class="canva-note">Indigo accent, text "Object blueprint"</div>
+                </div>
+                <div class="card cat-func">
+                    <div class="keyword">yield</div>
+                    <div class="definition">Pauses a function and saves its spot for later.</div>
+                    <div class="canva-note">Indigo accent, text "Pause and yield value"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Importing and Scope -->
+        <section class="category-section">
+            <h2 class="category-title">Importing & Scope</h2>
+            <div class="grid">
+                <div class="card cat-scope">
+                    <div class="keyword">import</div>
+                    <div class="definition">Loads an external code library.</div>
+                    <div class="canva-note">Cyan accent, text "Bring in a module"</div>
+                </div>
+                <div class="card cat-scope">
+                    <div class="keyword">from</div>
+                    <div class="definition">Picks a specific part of a library to load.</div>
+                    <div class="canva-note">Cyan accent, text "Import specific piece"</div>
+                </div>
+                <div class="card cat-scope">
+                    <div class="keyword">as</div>
+                    <div class="definition">Gives a nickname to a module or import.</div>
+                    <div class="canva-note">Cyan accent, text "Create an alias"</div>
+                </div>
+                <div class="card cat-scope">
+                    <div class="keyword">global</div>
+                    <div class="definition">Tells Python to use a variable from the main program.</div>
+                    <div class="canva-note">Lime accent, text "Global variable access"</div>
+                </div>
+                <div class="card cat-scope">
+                    <div class="keyword">nonlocal</div>
+                    <div class="definition">Tells Python to use a variable from a parent function.</div>
+                    <div class="canva-note">Lime accent, text "Outer function variable"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Handling -->
+        <section class="category-section">
+            <h2 class="category-title">Error Handling & Debugging</h2>
+            <div class="grid">
+                <div class="card cat-error">
+                    <div class="keyword">try</div>
+                    <div class="definition">Tests a block of code for errors.</div>
+                    <div class="canva-note">Amber accent, text "Try running this"</div>
+                </div>
+                <div class="card cat-error">
+                    <div class="keyword">except</div>
+                    <div class="definition">Catches and handles an error safely.</div>
+                    <div class="canva-note">Amber accent, text "Catch the error"</div>
+                </div>
+                <div class="card cat-error">
+                    <div class="keyword">finally</div>
+                    <div class="definition">Runs clean-up code no matter what happened.</div>
+                    <div class="canva-note">Amber accent, text "Always run at the end"</div>
+                </div>
+                <div class="card cat-error">
+                    <div class="keyword">raise</div>
+                    <div class="definition">Forces an error to happen on purpose.</div>
+                    <div class="canva-note">Red accent, text "Trigger an error"</div>
+                </div>
+                <div class="card cat-error">
+                    <div class="keyword">assert</div>
+                    <div class="definition">Tests if a debugging condition is true.</div>
+                    <div class="canva-note">Red accent, text "Check internal logic"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Actions -->
+        <section class="category-section">
+            <h2 class="category-title">Advanced Actions</h2>
+            <div class="grid">
+                <div class="card cat-adv">
+                    <div class="keyword">async</div>
+                    <div class="definition">Marks a function to run asynchronously.</div>
+                    <div class="canva-note">Violet accent, text "Async coroutine"</div>
+                </div>
+                <div class="card cat-adv">
+                    <div class="keyword">await</div>
+                    <div class="definition">Waits for an async task to finish.</div>
+                    <div class="canva-note">Violet accent, text "Wait for response"</div>
+                </div>
+                <div class="card cat-adv">
+                    <div class="keyword">del</div>
+                    <div class="definition">Deletes an object or variable from memory.</div>
+                    <div class="canva-note">Gray accent, text "Delete reference"</div>
+                </div>
+                <div class="card cat-adv">
+                    <div class="keyword">in</div>
+                    <div class="definition">Checks if an item exists inside a list or text.</div>
+                    <div class="canva-note">Blue accent, text "Membership check"</div>
+                </div>
+                <div class="card cat-adv">
+                    <div class="keyword">is</div>
+                    <div class="definition">Checks if two variables point to the exact same object.</div>
+                    <div class="canva-note">Blue accent, text "Identity check"</div>
+                </div>
+                <div class="card cat-adv">
+                    <div class="keyword">with</div>
+                    <div class="definition">Manages setup and cleanup of resources safely.</div>
+                    <div class="canva-note">Emerald accent, text "Context manager"</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
